@@ -1,0 +1,15 @@
+{
+    "cSpell.words": [
+        "Wextra"
+    ],
+    "commentTranslate.hover.enabled": true,
+    "C_Cpp.codeAnalysis.clangTidy.checks.disabled": [
+        "clang-analyzer-security.insecureAPI.strcpy",
+        "clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+        "clang-diagnostic-invalid-source-encoding",
+        // "clang-diagnostic-unknown-escape-sequence"
+    ],
+    "files.encoding": "shiftjis",
+    "files.autoGuessEncoding": true,
+    "commentTranslate.source": "Google"
+}
