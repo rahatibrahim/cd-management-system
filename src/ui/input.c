@@ -113,9 +113,13 @@ wchar_t *get_string_input(int max_input_size)
         return NULL;
     }
 
-    trim_whitespace(input);
+    if (input[0] == L'\0')
+    {
+        return input;
+    }
 
-    if (is_all_whitespace(input) || input[0] == L'\0')
+    trim_whitespace(input);
+    if (is_all_whitespace(input))
     {
         printf("\n•¶š—ñ‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B\n");
         free(input);

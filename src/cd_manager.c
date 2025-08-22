@@ -78,7 +78,7 @@ void display_albums(CDManager *manager)
         return;
     }
 
-    printf("=== アルバム ===\n");
+    printf("--- アルバム ---\n");
     for (int i = 0; i < manager->album_count; i++)
     {
         printf("%d. %ls by %ls (評価: %d/10) - %d曲\n",

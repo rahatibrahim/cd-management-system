@@ -57,14 +57,32 @@ void add_album_ui(CDManager *manager)
     clear_screen();
     printf("=== アルバム追加 ===\n\n");
 
-    do{
+    do
+    {
         printf("アルバム名 (最大%d文字): ", MAX_NAME_LENGTH);
         album_name = get_string_input(MAX_NAME_LENGTH);
+
+        if (album_name && album_name[0] == L'\0')
+        {
+            printf("\n操作をキャンセルしました。\n");
+            free(album_name);
+            pause_for_user();
+            return;
+        }
     } while (!album_name);
 
-    do{
+    do
+    {
         printf("アーティスト名 (最大%d文字): ", MAX_NAME_LENGTH);
         artist_name = get_string_input(MAX_NAME_LENGTH);
+
+        if (artist_name && artist_name[0] == L'\0')
+        {
+            printf("\n操作をキャンセルしました。\n");
+            free(artist_name);
+            pause_for_user();
+            return;
+        }
     } while (!artist_name);
 
     evaluation = get_valid_evaluation();
@@ -86,6 +104,7 @@ void add_album_ui(CDManager *manager)
 void display_albums_ui(CDManager *manager)
 {
     clear_screen();
+    printf("=== アルバム閲覧 ===\n\n");
     display_albums(manager);
     pause_for_user();
 }
@@ -117,14 +136,32 @@ void modify_album_ui(CDManager *manager)
     int evaluation;
 
     printf("\n新しい情報を入力してください:\n");
-    do {
+    do
+    {
         printf("アルバム名 (最大%d文字): ", MAX_NAME_LENGTH);
         album_name = get_string_input(MAX_NAME_LENGTH);
+
+        if (album_name && album_name[0] == L'\0')
+        {
+            printf("\n操作をキャンセルしました。\n");
+            free(album_name);
+            pause_for_user();
+            return;
+        }
     } while (!album_name);
 
-    do {
+    do
+    {
         printf("アーティスト名 (最大%d文字): ", MAX_NAME_LENGTH);
         artist_name = get_string_input(MAX_NAME_LENGTH);
+
+        if (artist_name && artist_name[0] == L'\0')
+        {
+            printf("\n操作をキャンセルしました。\n");
+            free(artist_name);
+            pause_for_user();
+            return;
+        }
     } while (!artist_name);
 
     evaluation = get_valid_evaluation();
