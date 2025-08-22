@@ -17,7 +17,7 @@
 #define ALBUM_CAPACITY 10
 #define MAX_TRACKS 20
 
-// トラック構造体
+// 曲構造体
 typedef struct
 {
     int track_number;
@@ -32,7 +32,7 @@ typedef struct
     wchar_t artist_name[MAX_NAME_LENGTH];
     int album_evaluation; // 評価 (例: 1-10)
     Track tracks[MAX_TRACKS];
-    int track_count; // アルバム内のトラック数
+    int track_count; // アルバム内の曲数
 } Album;
 
 // グローバルデータ管理
@@ -94,42 +94,42 @@ int modify_album(CDManager *manager, int album_index, const wchar_t *album_name,
  */
 void display_albums(CDManager *manager);
 
-// トラック操作
+// 曲操作
 
 /**
- * @brief 指定されたアルバムに新しいトラックを追加します。
+ * @brief 指定されたアルバムに新しい曲を追加します。
  * @param manager CDマネージャのポインタ
- * @param album_index トラックを追加するアルバムのインデックス
- * @param track_number トラック番号
- * @param track_name トラック名
- * @param evaluation トラックの評価（1-10）
+ * @param album_index 曲を追加するアルバムのインデックス
+ * @param track_number 曲番号
+ * @param track_name 曲名
+ * @param evaluation 曲の評価（1-10）
  * @return 成功時1、失敗時0
  */
 int add_track(CDManager *manager, int album_index, int track_number, const wchar_t *track_name, int evaluation);
 
 /**
- * @brief 指定されたトラックを削除します。
+ * @brief 指定された曲を削除します。
  * @param manager CDマネージャのポインタ
  * @param album_index アルバムのインデックス
- * @param track_index 削除するトラックのインデックス
+ * @param track_index 削除する曲のインデックス
  * @return 成功時1、失敗時0
  */
 int delete_track(CDManager *manager, int album_index, int track_index);
 
 /**
- * @brief 指定されたトラックの情報を修正します。
+ * @brief 指定された曲の情報を修正します。
  * @param manager CDマネージャのポインタ
  * @param album_index アルバムのインデックス
- * @param track_index 修正するトラックのインデックス
- * @param track_number 新しいトラック番号
- * @param track_name 新しいトラック名
- * @param evaluation 新しいトラックの評価（1-10）
+ * @param track_index 修正する曲のインデックス
+ * @param track_number 新しい曲番号
+ * @param track_name 新しい曲名
+ * @param evaluation 新しい曲の評価（1-10）
  * @return 成功時1、失敗時0
  */
 int modify_track(CDManager *manager, int album_index, int track_index, int track_number, const wchar_t *track_name, int evaluation);
 
 /**
- * @brief 指定されたアルバムの全てのトラックを表示します。
+ * @brief 指定されたアルバムの全ての曲を表示します。
  * @param manager CDマネージャのポインタ
  * @param album_index 表示するアルバムのインデックス
  */
@@ -161,10 +161,10 @@ int find_album_by_name_and_artist(CDManager *manager, const wchar_t *album_name,
 int get_album_count(CDManager *manager);
 
 /**
- * @brief 指定されたアルバムのトラック数を取得します。
+ * @brief 指定されたアルバムの曲数を取得します。
  * @param manager CDマネージャのポインタ
  * @param album_index アルバムのインデックス
- * @return トラック数
+ * @return 曲数
  */
 int get_track_count(CDManager *manager, int album_index);
 

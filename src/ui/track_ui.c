@@ -1,7 +1,7 @@
 /**
  * CD評価管理システム
  * @file track_ui.c
- * @brief トラック関連UI機能の実装
+ * @brief 曲関連UI機能の実装
  * @author ハリル・イブラヒム
  * @date 2025-08-22
  */
@@ -52,17 +52,17 @@ void track_management_menu(CDManager *manager)
 void add_track_ui(CDManager *manager)
 {
     clear_screen();
-    printf("=== トラック追加 ===\n\n");
+    printf("=== 曲追加 ===\n\n");
 
     if (get_album_count(manager) == 0)
     {
-        printf("トラックを追加するアルバムがありません。まずアルバムを作成してください。\n");
+        printf("曲を追加するアルバムがありません。まずアルバムを作成してください。\n");
         pause_for_user();
         return;
     }
 
     display_albums(manager);
-    printf("\nトラックを追加するアルバム番号を選択してください: ");
+    printf("\n曲を追加するアルバム番号を選択してください: ");
     int album_index = get_album_index(manager);
 
     if (album_index < 0)
@@ -75,21 +75,21 @@ void add_track_ui(CDManager *manager)
     wchar_t *track_name;
     int track_number, evaluation;
 
-    printf("\nトラック番号: ");
+    printf("\n曲番号: ");
     track_number = get_valid_option_input(MAX_TRACKS);
     do {
-        printf("トラック名 (最大%d文字): ", MAX_NAME_LENGTH);
+        printf("曲名 (最大%d文字): ", MAX_NAME_LENGTH);
         track_name = get_string_input(MAX_NAME_LENGTH);
     } while (!track_name);
     evaluation = get_valid_evaluation();
 
     if (add_track(manager, album_index, track_number, track_name, evaluation))
     {
-        printf("\nトラックが正常に追加されました！\n");
+        printf("\n曲が正常に追加されました！\n");
     }
     else
     {
-        printf("\nトラックの追加に失敗しました。(同じトラック番号が存在するか、無効なデータです)\n");
+        printf("\n曲の追加に失敗しました。(同じ曲番号が存在するか、無効なデータです)\n");
     }
 
     free(track_name);
@@ -99,7 +99,7 @@ void add_track_ui(CDManager *manager)
 void display_tracks_ui(CDManager *manager)
 {
     clear_screen();
-    printf("=== トラック閲覧 ===\n\n");
+    printf("=== 曲閲覧 ===\n\n");
 
     if (get_album_count(manager) == 0)
     {
@@ -109,7 +109,7 @@ void display_tracks_ui(CDManager *manager)
     }
 
     display_albums(manager);
-    printf("\nトラックを閲覧するアルバム番号を選択してください: ");
+    printf("\n曲を閲覧するアルバム番号を選択してください: ");
     int album_index = get_album_index(manager);
 
     if (album_index < 0)
@@ -126,7 +126,7 @@ void display_tracks_ui(CDManager *manager)
 void modify_track_ui(CDManager *manager)
 {
     clear_screen();
-    printf("=== トラック修正 ===\n\n");
+    printf("=== 曲修正 ===\n\n");
 
     if (get_album_count(manager) == 0)
     {
@@ -136,7 +136,7 @@ void modify_track_ui(CDManager *manager)
     }
 
     display_albums(manager);
-    printf("\n修正するトラックが含まれるアルバム番号を選択してください: ");
+    printf("\n修正する曲が含まれるアルバム番号を選択してください: ");
     int album_index = get_album_index(manager);
 
     if (album_index < 0)
@@ -148,18 +148,18 @@ void modify_track_ui(CDManager *manager)
 
     if (get_track_count(manager, album_index) == 0)
     {
-        printf("このアルバムにはトラックがありません。\n");
+        printf("このアルバムには曲がありません。\n");
         pause_for_user();
         return;
     }
 
     display_tracks(manager, album_index);
-    printf("\n修正するトラック番号を選択してください: ");
+    printf("\n修正する曲番号を選択してください: ");
     int track_index = get_track_index(manager, album_index);
 
     if (track_index < 0)
     {
-        printf("無効なトラック番号です。\n");
+        printf("無効な曲番号です。\n");
         pause_for_user();
         return;
     }
@@ -168,10 +168,10 @@ void modify_track_ui(CDManager *manager)
     int track_number, evaluation;
 
     printf("\n新しい情報を入力してください:\n");
-    printf("トラック番号: ");
+    printf("曲番号: ");
     track_number = get_valid_option_input(MAX_TRACKS);
     do {
-        printf("トラック名 (最大%d文字): ", MAX_NAME_LENGTH);
+        printf("曲名 (最大%d文字): ", MAX_NAME_LENGTH);
         track_name = get_string_input(MAX_NAME_LENGTH);
     } while (!track_name);
 
@@ -179,11 +179,11 @@ void modify_track_ui(CDManager *manager)
 
     if (modify_track(manager, album_index, track_index, track_number, track_name, evaluation))
     {
-        printf("\nトラックが正常に修正されました！\n");
+        printf("\n曲が正常に修正されました！\n");
     }
     else
     {
-        printf("\nトラックの修正に失敗しました。\n");
+        printf("\n曲の修正に失敗しました。\n");
     }
 
     free(track_name);
@@ -193,7 +193,7 @@ void modify_track_ui(CDManager *manager)
 void delete_track_ui(CDManager *manager)
 {
     clear_screen();
-    printf("=== トラック削除 ===\n\n");
+    printf("=== 曲削除 ===\n\n");
 
     if (get_album_count(manager) == 0)
     {
@@ -203,7 +203,7 @@ void delete_track_ui(CDManager *manager)
     }
 
     display_albums(manager);
-    printf("\n削除するトラックが含まれるアルバム番号を選択してください: ");
+    printf("\n削除する曲が含まれるアルバム番号を選択してください: ");
     int album_index = get_album_index(manager);
 
     if (album_index < 0)
@@ -215,18 +215,18 @@ void delete_track_ui(CDManager *manager)
 
     if (get_track_count(manager, album_index) == 0)
     {
-        printf("このアルバムにはトラックがありません。\n");
+        printf("このアルバムには曲がありません。\n");
         pause_for_user();
         return;
     }
 
     display_tracks(manager, album_index);
-    printf("\n削除するトラック番号を選択してください: ");
+    printf("\n削除する曲番号を選択してください: ");
     int track_index = get_track_index(manager, album_index);
 
     if (track_index < 0)
     {
-        printf("無効なトラック番号です。\n");
+        printf("無効な曲番号です。\n");
         pause_for_user();
         return;
     }
@@ -239,11 +239,11 @@ void delete_track_ui(CDManager *manager)
     {
         if (delete_track(manager, album_index, track_index))
         {
-            printf("\nトラックが正常に削除されました！\n");
+            printf("\n曲が正常に削除されました！\n");
         }
         else
         {
-            printf("\nトラックの削除に失敗しました。\n");
+            printf("\n曲の削除に失敗しました。\n");
         }
     }
     else

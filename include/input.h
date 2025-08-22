@@ -53,10 +53,10 @@ void trim_whitespace(wchar_t *str);
 int get_album_index(CDManager *manager);
 
 /**
- * @brief トラックインデックスを取得します。
+ * @brief 曲インデックスを取得します。
  * @param manager CDマネージャポインタ
  * @param album_index アルバムインデックス
- * @return 有効なトラックインデックス
+ * @return 有効な曲インデックス
  */
 int get_track_index(CDManager *manager, int album_index);
 

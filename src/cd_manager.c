@@ -103,12 +103,12 @@ int add_track(CDManager *manager, int album_index, int track_number, const wchar
         return 0; // アルバムが満杯
     }
 
-    // 同じトラック番号の重複チェック
+    // 同じ曲番号の重複チェック
     for (int i = 0; i < album->track_count; i++)
     {
         if (album->tracks[i].track_number == track_number)
         {
-            return 0; // 同じトラック番号が既に存在
+            return 0; // 同じ曲番号が既に存在
         }
     }
 
@@ -129,7 +129,7 @@ int add_track(CDManager *manager, int album_index, int track_number, const wchar
         album->tracks[i] = album->tracks[i - 1];
     }
 
-    // トラックを追加
+    // 曲を追加
     album->tracks[insert_pos].track_number = track_number;
     wcscpy(album->tracks[insert_pos].track_name, track_name);
     album->tracks[insert_pos].track_evaluation = evaluation;
@@ -149,14 +149,14 @@ void display_tracks(CDManager *manager, int album_index)
     Album *album = &manager->albums[album_index];
     if (album->track_count == 0)
     {
-        printf("このアルバムにトラックがありません。\n");
+        printf("このアルバムに曲がありません。\n");
         return;
     }
 
-    printf("\n=== '%ls' のトラック ===\n", album->album_name);
+    printf("\n=== '%ls' の曲 ===\n", album->album_name);
     for (int i = 0; i < album->track_count; i++)
     {
-        printf("%d. 【トラック %d】: %ls (評価: %d/10)\n",
+        printf("%d. 【曲 %d】: %ls (評価: %d/10)\n",
                i + 1,
                album->tracks[i].track_number,
                album->tracks[i].track_name,
@@ -215,10 +215,10 @@ int delete_track(CDManager *manager, int album_index, int track_index)
     Album *album = &manager->albums[album_index];
     if (track_index < 0 || track_index >= album->track_count)
     {
-        return 0; // 無効なトラックインデックス
+        return 0; // 無効な曲インデックス
     }
 
-    // トラックを配列から削除（後ろの要素を前に移動）
+    // 曲を配列から削除（後ろの要素を前に移動）
     for (int i = track_index; i < album->track_count - 1; i++)
     {
         album->tracks[i] = album->tracks[i + 1];
@@ -238,19 +238,19 @@ int modify_track(CDManager *manager, int album_index, int track_index, int track
     Album *album = &manager->albums[album_index];
     if (track_index < 0 || track_index >= album->track_count)
     {
-        return 0; // 無効なトラックインデックス
+        return 0; // 無効な曲インデックス
     }
 
-    // 他のトラックと番号が重複していないかチェック（自分自身は除く）
+    // 他の曲と番号が重複していないかチェック（自分自身は除く）
     for (int i = 0; i < album->track_count; i++)
     {
         if (i != track_index && album->tracks[i].track_number == track_number)
         {
-            return 0; // 同じトラック番号が他のトラックに存在
+            return 0; // 同じ曲番号が他の曲に存在
         }
     }
 
-    // トラック情報を更新
+    // 曲情報を更新
     album->tracks[track_index].track_number = track_number;
     wcscpy(album->tracks[track_index].track_name, track_name);
     album->tracks[track_index].track_evaluation = evaluation;

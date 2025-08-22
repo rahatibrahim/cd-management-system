@@ -20,7 +20,7 @@ void display_main_menu();
 void display_album_menu();
 
 /**
- * @brief トラック管理メニューを表示します。
+ * @brief 曲管理メニューを表示します。
  */
 void display_track_menu();
 
