@@ -18,6 +18,7 @@
 9. ✅ **Create input validation functions** (check user inputs)
 10. ✅ **Implement album management menu** (add/edit/delete albums)
 11. ✅ **Implement track management menu** (add/edit/delete tracks)
+12. ✅ **Reorganize UI code structure** (split into separate files for better maintainability)
 
 ## **Phase 4: File Operations**
 12. **Create CSV writing functions** (save albums and tracks)
@@ -51,13 +52,22 @@ CD Management System/
 │   ├── cd_manager.c            # Core CD management functions
 │   ├── csv_handler.c           # CSV file operations
 │   ├── search.c                # Search functionality
-│   └── ui.c                    # User interface (menu system)
+│   └── ui/                     # UI components
+│       ├── menu.c              # Menu display functions
+│       ├── input.c             # Input validation and helper functions
+│       ├── album_ui.c          # Album-related UI functions
+│       ├── track_ui.c          # Track-related UI functions
+│       └── common_ui.c         # Common UI utilities (pause, clear, etc.)
 │
 ├── include/                    # Header files
 │   ├── cd_manager.h            # CD data structures and function declarations
 │   ├── csv_handler.h           # CSV operations declarations
 │   ├── search.h                # Search function declarations
-│   └── ui.h                    # UI function declarations
+│   ├── menu.h                  # Menu display function declarations
+│   ├── input.h                 # Input validation and helper function declarations
+│   ├── album_ui.h              # Album-related UI function declarations
+│   ├── track_ui.h              # Track-related UI function declarations
+│   └── common_ui.h             # Common UI utility declarations
 │
 ├── data/                       # Data storage
 │   ├── albums.csv              # Album data storage

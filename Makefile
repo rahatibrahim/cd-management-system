@@ -6,7 +6,7 @@ CFLAGS = -I.
 TARGET = build/cd_management.exe
 
 # Source files
-SOURCES = main.c src/cd_manager.c src/ui.c
+SOURCES = main.c src/cd_manager.c src/ui/menu.c src/ui/input.c src/ui/album_ui.c src/ui/track_ui.c src/ui/common_ui.c
 
 # Default target
 all: build $(TARGET)

@@ -8,10 +8,6 @@
 
 #include "../include/cd_manager.h"
 
-/**
- * @brief CDマネージャを初期化します。
- * @return 初期化されたCDManagerポインタ、失敗時はNULL
- */
 CDManager *init_cd_manager()
 {
     CDManager *manager = (CDManager *)malloc(sizeof(CDManager));
@@ -32,10 +28,6 @@ CDManager *init_cd_manager()
     return manager;
 }
 
-/**
- * @brief CDマネージャのメモリを解放します。
- * @param manager 解放するCDManagerポインタ
- */
 void free_cd_manager(CDManager *manager)
 {
     if (manager)
@@ -48,14 +40,6 @@ void free_cd_manager(CDManager *manager)
     }
 }
 
-/**
- * @brief 新しいアルバムを追加します。
- * @param manager CDマネージャポインタ
- * @param album_name アルバム名
- * @param artist_name アーティスト名
- * @param evaluation アルバム評価（1-10）
- * @return 成功時は1、失敗時は0
- */
 int add_album(CDManager *manager, const wchar_t *album_name, const wchar_t *artist_name, int evaluation)
 {
     if (!manager || !album_name || !artist_name || !is_valid_evaluation(evaluation))
@@ -86,10 +70,6 @@ int add_album(CDManager *manager, const wchar_t *album_name, const wchar_t *arti
     return 1; // 成功
 }
 
-/**
- * @brief すべてのアルバムを表示します。
- * @param manager CDマネージャポインタ
- */
 void display_albums(CDManager *manager)
 {
     if (!manager || manager->album_count == 0)
@@ -110,15 +90,6 @@ void display_albums(CDManager *manager)
     }
 }
 
-/**
- * @brief アルバムに新しいトラックを追加します。
- * @param manager CDマネージャポインタ
- * @param album_index アルバムのインデックス
- * @param track_number トラック番号
- * @param track_name トラック名
- * @param evaluation トラック評価（1-10）
- * @return 成功時は1、失敗時は0
- */
 int add_track(CDManager *manager, int album_index, int track_number, const wchar_t *track_name, int evaluation)
 {
     if (!manager || album_index < 0 || album_index >= manager->album_count || !track_name || !is_valid_evaluation(evaluation))
@@ -150,11 +121,6 @@ int add_track(CDManager *manager, int album_index, int track_number, const wchar
     return 1; // 成功
 }
 
-/**
- * @brief 指定されたアルバムのトラックを表示します。
- * @param manager CDマネージャポインタ
- * @param album_index アルバムのインデックス
- */
 void display_tracks(CDManager *manager, int album_index)
 {
     if (!manager || album_index < 0 || album_index >= manager->album_count)
@@ -183,12 +149,6 @@ void display_tracks(CDManager *manager, int album_index)
 
 // プレースホルダー実装（修正・削除機能）
 
-/**
- * @brief アルバムを削除します。
- * @param manager CDマネージャポインタ
- * @param album_index 削除するアルバムのインデックス
- * @return 成功時は1、失敗時は0
- */
 int delete_album(CDManager *manager, int album_index)
 {
     if (!manager || album_index < 0 || album_index >= manager->album_count)
@@ -206,15 +166,6 @@ int delete_album(CDManager *manager, int album_index)
     return 1; // 成功
 }
 
-/**
- * @brief アルバム情報を修正します。
- * @param manager CDマネージャポインタ
- * @param album_index 修正するアルバムのインデックス
- * @param album_name 新しいアルバム名
- * @param artist_name 新しいアーティスト名
- * @param evaluation 新しい評価
- * @return 成功時は1、失敗時は0
- */
 int modify_album(CDManager *manager, int album_index, const wchar_t *album_name, const wchar_t *artist_name, int evaluation)
 {
     if (!manager || album_index < 0 || album_index >= manager->album_count || !album_name || !artist_name || !is_valid_evaluation(evaluation))
@@ -237,13 +188,6 @@ int modify_album(CDManager *manager, int album_index, const wchar_t *album_name,
     return 1; // 成功
 }
 
-/**
- * @brief トラックを削除します。
- * @param manager CDマネージャポインタ
- * @param album_index アルバムのインデックス
- * @param track_index 削除するトラックのインデックス
- * @return 成功時は1、失敗時は0
- */
 int delete_track(CDManager *manager, int album_index, int track_index)
 {
     if (!manager || album_index < 0 || album_index >= manager->album_count)
@@ -267,16 +211,6 @@ int delete_track(CDManager *manager, int album_index, int track_index)
     return 1; // 成功
 }
 
-/**
- * @brief トラック情報を修正します。
- * @param manager CDマネージャポインタ
- * @param album_index アルバムのインデックス
- * @param track_index 修正するトラックのインデックス
- * @param track_number 新しいトラック番号
- * @param track_name 新しいトラック名
- * @param evaluation 新しい評価
- * @return 成功時は1、失敗時は0
- */
 int modify_track(CDManager *manager, int album_index, int track_index, int track_number, const wchar_t *track_name, int evaluation)
 {
     if (!manager || album_index < 0 || album_index >= manager->album_count || !track_name || !is_valid_evaluation(evaluation))
@@ -309,22 +243,11 @@ int modify_track(CDManager *manager, int album_index, int track_index, int track
 
 // ユーティリティ関数の実装
 
-/**
- * @brief 評価値が有効範囲内かチェックします。
- * @param evaluation 評価値
- * @return 有効な場合は1、無効な場合は0
- */
 int is_valid_evaluation(int evaluation)
 {
     return (evaluation >= 1 && evaluation <= 10);
 }
 
-/**
- * @brief アルバム名で検索し、インデックスを返します。
- * @param manager CDマネージャポインタ
- * @param album_name 検索するアルバム名
- * @return 見つかった場合はインデックス、見つからない場合は-1
- */
 int find_album_by_name(CDManager *manager, const wchar_t *album_name)
 {
     if (!manager || !album_name)
@@ -342,11 +265,6 @@ int find_album_by_name(CDManager *manager, const wchar_t *album_name)
     return -1; // 見つからない
 }
 
-/**
- * @brief アルバムの総数を取得します。
- * @param manager CDマネージャポインタ
- * @return アルバム数
- */
 int get_album_count(CDManager *manager)
 {
     if (!manager)
@@ -356,12 +274,6 @@ int get_album_count(CDManager *manager)
     return manager->album_count;
 }
 
-/**
- * @brief 指定されたアルバムのトラック数を取得します。
- * @param manager CDマネージャポインタ
- * @param album_index アルバムのインデックス
- * @return トラック数
- */
 int get_track_count(CDManager *manager, int album_index)
 {
     if (!manager || album_index < 0 || album_index >= manager->album_count)
