@@ -19,12 +19,15 @@ int get_valid_option_input(int max_option)
 {
     const int max_digit = 5;
     char input[max_digit + 2];
+    const int empty_input = 0;
+    const int err_input = -1;
+
     while (1)
     {
         if (scanf("%8[^\n]", input) != 1)
         {
             clear_input_buffer();
-            return -1;
+            return empty_input;
         }
         clear_input_buffer();
 
@@ -54,7 +57,7 @@ int get_valid_option_input(int max_option)
 
         if (!isValid || atoi(input) > max_option)
         {
-            return -1;
+            return err_input;
         }
 
         return atoi(input);

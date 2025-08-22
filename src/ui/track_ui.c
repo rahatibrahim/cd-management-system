@@ -76,11 +76,27 @@ void add_track_ui(CDManager *manager)
     int track_number, evaluation;
 
     printf("\n曲番号: ");
-    track_number = get_valid_option_input(MAX_TRACKS);
+    do {
+        track_number = get_valid_option_input(MAX_TRACKS);
+        if (track_number == 0) {
+            printf("\n操作をキャンセルしました。\n");
+            pause_for_user();
+            return;
+        }
+    } while (track_number < 0);
+
     do {
         printf("曲名 (最大%d文字): ", MAX_NAME_LENGTH);
         track_name = get_string_input(MAX_NAME_LENGTH);
+        if (track_name && track_name[0] == L'\0')
+        {
+            printf("\n操作をキャンセルしました。\n");
+            free(track_name);
+            pause_for_user();
+            return;
+        }
     } while (!track_name);
+
     evaluation = get_valid_evaluation();
 
     if (add_track(manager, album_index, track_number, track_name, evaluation))
@@ -169,10 +185,25 @@ void modify_track_ui(CDManager *manager)
 
     printf("\n新しい情報を入力してください:\n");
     printf("曲番号: ");
-    track_number = get_valid_option_input(MAX_TRACKS);
+    do {
+        track_number = get_valid_option_input(MAX_TRACKS);
+        if (track_number == 0) {
+            printf("\n操作をキャンセルしました。\n");
+            pause_for_user();
+            return;
+        }
+    } while (track_number < 0);
+    
     do {
         printf("曲名 (最大%d文字): ", MAX_NAME_LENGTH);
         track_name = get_string_input(MAX_NAME_LENGTH);
+        if (track_name && track_name[0] == L'\0')
+        {
+            printf("\n操作をキャンセルしました。\n");
+            free(track_name);
+            pause_for_user();
+            return;
+        }
     } while (!track_name);
 
     evaluation = get_valid_evaluation();
@@ -231,7 +262,7 @@ void delete_track_ui(CDManager *manager)
         return;
     }
 
-    printf("\n本当に削除しますか？ (1:はい, 0:いいえ): ");
+    printf("\n本当に削除しますか？ (1:はい, その他:いいえ): ");
     int total_options = 2;
     int confirm = get_valid_option_input(total_options);
 

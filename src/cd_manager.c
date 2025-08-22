@@ -156,7 +156,7 @@ void display_tracks(CDManager *manager, int album_index)
     printf("\n=== '%ls' ‚Ì‹È ===\n", album->album_name);
     for (int i = 0; i < album->track_count; i++)
     {
-        printf("%d. y‹È %dz: %ls (•]‰¿: %d/10)\n",
+        printf("%d. y‹È%dz: %ls (•]‰¿: %d/10)\n",
                i + 1,
                album->tracks[i].track_number,
                album->tracks[i].track_name,
