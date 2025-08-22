@@ -36,7 +36,7 @@ void display_album_menu()
     system("cls");
     printf("=== アルバム管理 ===\n");
     printf("1. アルバム追加\n");
-    printf("2. アルバム表\示\n");
+    printf("2. アルバム閲覧\n");
     printf("3. アルバム修正\n");
     printf("4. アルバム削除\n");
     printf("5. メインメニューに戻る\n");
@@ -51,7 +51,7 @@ void display_track_menu()
     system("cls");
     printf("=== トラック管理 ===\n");
     printf("1. トラック追加\n");
-    printf("2. トラック表\示\n");
+    printf("2. トラック閲覧\n");
     printf("3. トラック修正\n");
     printf("4. トラック削除\n");
     printf("5. メインメニューに戻る\n");
@@ -575,7 +575,7 @@ void add_track_ui(CDManager *manager)
 void display_tracks_ui(CDManager *manager)
 {
     system("cls");
-    printf("=== トラック表\示 ===\n\n");
+    printf("=== トラック閲覧 ===\n\n");
 
     if (get_album_count(manager) == 0)
     {
@@ -585,7 +585,7 @@ void display_tracks_ui(CDManager *manager)
     }
 
     display_albums(manager);
-    printf("\nトラックを表\示するアルバム番号を選択してください: ");
+    printf("\nトラックを閲覧するアルバム番号を選択してください: ");
     int album_index = get_album_index(manager);
 
     if (album_index < 0)
