@@ -203,7 +203,7 @@ void delete_album_ui(CDManager *manager)
         return;
     }
 
-    printf("\n本当に削除しますか？ (1:はい, 0:いいえ): ");
+    printf("\n本当に削除しますか？ (1:はい, その他:いいえ): ");
     int total_options = 2;
     int confirm = get_valid_option_input(total_options);
 
