@@ -2,7 +2,7 @@
  * CD評価管理システム
  * @file album_ui.c
  * @brief アルバム関連UI機能の実装
- * @author あなたの名前
+ * @author ハリル・イブラヒム
  * @date 2025-08-22
  */
 

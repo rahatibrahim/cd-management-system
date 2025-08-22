@@ -2,7 +2,7 @@
  * CD評価管理システム
  * @file input.c
  * @brief 入力検証と補助関数の実装
- * @author あなたの名前
+ * @author ハリル・イブラヒム
  * @date 2025-08-22
  */
 

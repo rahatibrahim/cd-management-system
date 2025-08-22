@@ -2,7 +2,7 @@
  * CD評価管理システム
  * @file menu.h
  * @brief メニュー表示機能の宣言
- * @author あなたの名前
+ * @author ハリル・イブラヒム
  * @date 2025-08-22
  */
 

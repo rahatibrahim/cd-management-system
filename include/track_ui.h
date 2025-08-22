@@ -2,7 +2,7 @@
  * CD評価管理システム
  * @file track_ui.h
  * @brief トラック関連UI機能の宣言
- * @author あなたの名前
+ * @author ハリル・イブラヒム
  * @date 2025-08-22
  */
 

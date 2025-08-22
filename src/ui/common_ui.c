@@ -2,7 +2,7 @@
  * CD評価管理システム
  * @file common_ui.c
  * @brief 共通UI機能の実装
- * @author あなたの名前
+ * @author ハリル・イブラヒム
  * @date 2025-08-22
  */
 
