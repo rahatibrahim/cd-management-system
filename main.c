@@ -37,7 +37,7 @@ int main()
     while (running)
     {
         display_main_menu();
-        int total_options = 3;
+        int total_options = 5;
         choice = get_valid_option_input(total_options);
 
         switch (choice)
@@ -49,6 +49,12 @@ int main()
             track_management_menu(manager);
             break;
         case 3:
+            save_data_ui(manager);
+            break;
+        case 4:
+            load_data_ui(manager);
+            break;
+        case 5:
             printf("Ç≥ÇÊÇ§Ç»ÇÁÅI\n");
             running = 0;
             break;

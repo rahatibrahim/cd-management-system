@@ -1,6 +1,6 @@
 # CD Management System - Development Tasks
 
-> **Status:** Phase 3 Complete ✅ | Ready for Phase 4
+> **Status:** Phase 3 Complete ✅ | Working on Phase 4
 
 ## **Phase 1: Foundation & Data Structures** ✅
 1. ✅ **Define data structures** for Album and Track in header files
@@ -21,8 +21,8 @@
 12. ✅ **Reorganize UI code structure** (split into separate files for better maintainability)
 
 ## **Phase 4: File Operations**
-12. **Create CSV writing functions** (save albums and tracks)
-13. **Create CSV reading functions** (load albums and tracks)
+12. ✅**Create CSV writing functions** (save albums and tracks)
+13. ✅**Create CSV reading functions** (load albums and tracks)
 14. **Handle file I/O errors** (file not found, permissions, etc.)
 15. **Test save/load functionality** with sample data
 

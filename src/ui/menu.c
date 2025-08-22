@@ -16,7 +16,9 @@ void display_main_menu()
     printf("=== CD評価管理システム ===\n");
     printf("1. アルバム管理\n");
     printf("2. 曲管理\n");
-    printf("3. 終了\n");
+    printf("3. データ保存\n");
+    printf("4. データ読み込み\n");
+    printf("5. 終了\n");
     printf("選択してください: ");
 }
 
