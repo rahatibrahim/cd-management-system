@@ -15,7 +15,7 @@
 
 #define MAX_NAME_LENGTH 25
 #define ALBUM_CAPACITY 10
-#define MAX_TRACKS 50
+#define MAX_TRACKS 20
 
 // トラック構造体
 typedef struct

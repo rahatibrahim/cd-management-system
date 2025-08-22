@@ -112,10 +112,27 @@ int add_track(CDManager *manager, int album_index, int track_number, const wchar
         }
     }
 
+    // Find the correct position to insert (keep sorted by track_number)
+    int insert_pos = album->track_count;
+    for (int i = 0; i < album->track_count; i++)
+    {
+        if (album->tracks[i].track_number > track_number)
+        {
+            insert_pos = i;
+            break;
+        }
+    }
+
+    // Shift tracks to make room
+    for (int i = album->track_count; i > insert_pos; i--)
+    {
+        album->tracks[i] = album->tracks[i - 1];
+    }
+
     // トラックを追加
-    album->tracks[album->track_count].track_number = track_number;
-    wcscpy(album->tracks[album->track_count].track_name, track_name);
-    album->tracks[album->track_count].track_evaluation = evaluation;
+    album->tracks[insert_pos].track_number = track_number;
+    wcscpy(album->tracks[insert_pos].track_name, track_name);
+    album->tracks[insert_pos].track_evaluation = evaluation;
 
     album->track_count++;
     return 1; // 成功
@@ -139,7 +156,7 @@ void display_tracks(CDManager *manager, int album_index)
     printf("\n=== '%ls' のトラック ===\n", album->album_name);
     for (int i = 0; i < album->track_count; i++)
     {
-        printf("%d. トラック %d: %ls (評価: %d/10)\n",
+        printf("%d. 【トラック %d】: %ls (評価: %d/10)\n",
                i + 1,
                album->tracks[i].track_number,
                album->tracks[i].track_name,
