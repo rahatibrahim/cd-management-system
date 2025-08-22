@@ -48,7 +48,7 @@ int add_album(CDManager *manager, const wchar_t *album_name, const wchar_t *arti
     }
 
     // 重複チェック
-    if (find_album_by_name(manager, album_name) != -1)
+    if (find_album_by_name_and_artist(manager, album_name, artist_name) != -1)
     {
         return 0; // 同名のアルバムが既に存在
     }
@@ -174,7 +174,7 @@ int modify_album(CDManager *manager, int album_index, const wchar_t *album_name,
     }
 
     // 他のアルバムと名前が重複していないかチェック（自分自身は除く）
-    int existing_index = find_album_by_name(manager, album_name);
+    int existing_index = find_album_by_name_and_artist(manager, album_name, artist_name);
     if (existing_index != -1 && existing_index != album_index)
     {
         return 0; // 同名の他のアルバムが存在
@@ -248,21 +248,20 @@ int is_valid_evaluation(int evaluation)
     return (evaluation >= 1 && evaluation <= 10);
 }
 
-int find_album_by_name(CDManager *manager, const wchar_t *album_name)
+int find_album_by_name_and_artist(CDManager *manager, const wchar_t *album_name, const wchar_t *artist_name)
 {
-    if (!manager || !album_name)
-    {
+    if (!manager || !album_name || !artist_name)
         return -1;
-    }
 
     for (int i = 0; i < manager->album_count; i++)
     {
-        if (wcscmp(manager->albums[i].album_name, album_name) == 0)
+        if (wcsicmp(manager->albums[i].album_name, album_name) == 0 &&
+            wcsicmp(manager->albums[i].artist_name, artist_name) == 0)
         {
             return i;
         }
     }
-    return -1; // 見つからない
+    return -1;
 }
 
 int get_album_count(CDManager *manager)

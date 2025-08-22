@@ -2,7 +2,7 @@
 
 # Compiler and flags
 CC = gcc
-CFLAGS = -I.
+CFLAGS = -I. -Wall -Wextra -std=c11
 TARGET = build/cd_management.exe
 
 # Source files

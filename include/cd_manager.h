@@ -148,9 +148,10 @@ int is_valid_evaluation(int evaluation);
  * @brief 指定された名前のアルバムを検索します。
  * @param manager CDマネージャのポインタ
  * @param album_name 検索するアルバム名
+ * @param artist_name 検索するアーティスト名
  * @return アルバムが見つかった場合そのインデックス、見つからない場合-1
  */
-int find_album_by_name(CDManager *manager, const wchar_t *album_name);
+int find_album_by_name_and_artist(CDManager *manager, const wchar_t *album_name, const wchar_t *artist_name);
 
 /**
  * @brief 現在登録されているアルバム数を取得します。

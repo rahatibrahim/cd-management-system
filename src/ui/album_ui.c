@@ -93,7 +93,7 @@ void add_album_ui(CDManager *manager)
     }
     else
     {
-        printf("\nアルバムの追加に失敗しました。(同名のアルバムが存在するか、無効なデータです)\n");
+        printf("\nアルバムの追加に失敗しました。(同名かつ同アーティストのアルバムが存在するか、無効なデータです)\n");
     }
 
     free(album_name);
