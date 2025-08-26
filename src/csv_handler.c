@@ -43,7 +43,7 @@ int save_to_csv(CDManager *manager, const char *filename)
     for (int i = 0; i < manager->album_count; i++)
     {
         Album *album = &manager->albums[i];
-        
+
         // wchar_t を UTF-8 に変換
         if (!wchar_to_utf8(album->album_name, album_name_utf8, MAX_CSV_FIELD_LENGTH) ||
             !wchar_to_utf8(album->artist_name, artist_name_utf8, MAX_CSV_FIELD_LENGTH))
@@ -71,7 +71,7 @@ int save_to_csv(CDManager *manager, const char *filename)
             for (int j = 0; j < album->track_count; j++)
             {
                 Track *track = &album->tracks[j];
-                
+
                 // 曲名を UTF-8 に変換
                 if (!wchar_to_utf8(track->track_name, track_name_utf8, MAX_CSV_FIELD_LENGTH))
                 {
@@ -133,11 +133,12 @@ int load_from_csv(CDManager *manager, const char *filename)
     while (fgets(line, sizeof(line), file))
     {
         line_number++;
-        
+
         // 改行文字を除去
         line[strcspn(line, "\r\n")] = 0;
-        
-        if (strlen(line) == 0) continue; // 空行をスキップ
+
+        if (strlen(line) == 0)
+            continue; // 空行をスキップ
 
         // CSV行を解析
         int field_count = parse_csv_line(line, fields, 6);
@@ -168,7 +169,7 @@ int load_from_csv(CDManager *manager, const char *filename)
 
         // アルバムが既に存在するかチェック
         int album_index = find_album_by_name_and_artist(manager, album_name_w, artist_name_w);
-        
+
         if (album_index == -1)
         {
             // 新しいアルバムを追加
@@ -205,7 +206,7 @@ int load_from_csv(CDManager *manager, const char *filename)
             }
             else
             {
-                printf("Warning: Line %d - Failed to add track (possible duplicate track number).\n", line_number);
+                printf("警告: 行 %d - 曲の追加に失敗しました（重複の可能性）。\n", line_number);
             }
         }
     }
@@ -229,7 +230,7 @@ int wchar_to_utf8(const wchar_t *wstr, char *utf8_str, size_t max_length)
         utf8_str[0] = '\0';
         return 0;
     }
-    
+
     utf8_str[converted] = '\0';
     return 1;
 }
@@ -241,13 +242,15 @@ int utf8_to_wchar(const char *utf8_str, wchar_t *wstr, size_t max_length)
         return 0;
     }
 
+    // UTF-8 から wchar_t への変換
     size_t converted = mbstowcs(wstr, utf8_str, max_length - 1);
+
     if (converted == (size_t)-1)
     {
         wstr[0] = L'\0';
         return 0;
     }
-    
+
     wstr[converted] = L'\0';
     return 1;
 }
@@ -256,13 +259,14 @@ void escape_csv_field(const char *input, char *output, size_t max_length)
 {
     if (!input || !output || max_length < 3)
     {
-        if (output && max_length > 0) output[0] = '\0';
+        if (output && max_length > 0)
+            output[0] = '\0';
         return;
     }
 
     size_t input_len = strlen(input);
     int needs_quotes = 0;
-    
+
     // カンマ、ダブルクォート、改行がある場合はクォートが必要
     for (size_t i = 0; i < input_len; i++)
     {
@@ -283,7 +287,7 @@ void escape_csv_field(const char *input, char *output, size_t max_length)
 
     // クォートが必要な場合
     size_t out_pos = 0;
-    
+
     // 開始クォート
     if (out_pos < max_length - 1)
     {
@@ -326,17 +330,17 @@ int parse_csv_line(char *line, char **fields, int max_fields)
 
     int field_count = 0;
     char *pos = line;
-    
+
     while (*pos && field_count < max_fields)
     {
         fields[field_count] = pos;
-        
+
         if (*pos == '"')
         {
             // クォートされたフィールドの処理
-            pos++; // 開始クォートをスキップ
+            pos++;                     // 開始クォートをスキップ
             fields[field_count] = pos; // 実際のデータの開始位置
-            
+
             while (*pos)
             {
                 if (*pos == '"')
@@ -360,7 +364,7 @@ int parse_csv_line(char *line, char **fields, int max_fields)
                     pos++;
                 }
             }
-            
+
             // カンマを探す
             if (*pos == ',')
             {
@@ -374,16 +378,16 @@ int parse_csv_line(char *line, char **fields, int max_fields)
             {
                 pos++;
             }
-            
+
             if (*pos == ',')
             {
                 *pos = '\0';
                 pos++;
             }
         }
-        
+
         field_count++;
     }
-    
+
     return field_count;
 }

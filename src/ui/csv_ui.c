@@ -29,7 +29,7 @@ void save_data_ui(CDManager *manager)
 
     printf("現在のデータ:\n");
     printf("- アルバム数: %d\n", get_album_count(manager));
-    
+
     int total_tracks = 0;
     for (int i = 0; i < get_album_count(manager); i++)
     {
@@ -56,7 +56,7 @@ void save_data_ui(CDManager *manager)
         break;
     case 2:
         printf("\nファイル名を入力してください (拡張子.csvを含む): ");
-        
+
         // get_string_inputを使用してファイル名を取得
         wchar_t *filename_input = get_string_input(200);
         if (!filename_input)
@@ -65,10 +65,10 @@ void save_data_ui(CDManager *manager)
             pause_for_user();
             return;
         }
-        
+
         // dataフォルダのパスを追加してfilenameに直接格納
         snprintf(filename, sizeof(filename), "data/%ls", filename_input);
-        
+
         free(filename_input);
         break;
     case 3:
@@ -82,7 +82,7 @@ void save_data_ui(CDManager *manager)
     }
 
     printf("\nデータを '%s' に保存しています...\n", filename);
-    
+
     if (save_to_csv(manager, filename))
     {
         printf("データの保存が完了しました！\n");
@@ -102,7 +102,7 @@ void load_data_ui(CDManager *manager)
 
     printf("現在のデータ:\n");
     printf("- アルバム数: %d\n", get_album_count(manager));
-    
+
     int total_tracks = 0;
     for (int i = 0; i < get_album_count(manager); i++)
     {
@@ -115,10 +115,10 @@ void load_data_ui(CDManager *manager)
         printf("警告: 既にデータが存在します。\n");
         printf("読み込み操作により、重複するデータは追加されません。\n");
         printf("続行しますか？ (1:はい, その他:いいえ): ");
-        
+
         int total_options = 2;
         int confirm = get_valid_option_input(total_options);
-        
+
         if (confirm != 1)
         {
             printf("操作をキャンセルしました。\n");
@@ -136,7 +136,7 @@ void load_data_ui(CDManager *manager)
     int total_options = 3;
     int choice = get_valid_option_input(total_options);
 
-    char filename[256];
+    char filename[MAX_FILENAME_LENGTH + 10]; // "data/" + filename + null terminator
     strcpy(filename, CSV_FILE_PATH); // デフォルト
 
     switch (choice)
@@ -146,19 +146,19 @@ void load_data_ui(CDManager *manager)
         break;
     case 2:
         printf("\nファイル名を入力してください (拡張子.csvを含む): ");
-        
+
         // get_string_inputを使用してファイル名を取得
-        wchar_t *filename_input = get_string_input(200);
+        wchar_t *filename_input = get_string_input(MAX_FILENAME_LENGTH);
         if (!filename_input)
         {
             printf("操作をキャンセルしました。\n");
             pause_for_user();
             return;
         }
-        
+
         // dataフォルダのパスを追加してfilenameに直接格納
         snprintf(filename, sizeof(filename), "data/%ls", filename_input);
-        
+
         free(filename_input);
         break;
     case 3:
@@ -172,7 +172,7 @@ void load_data_ui(CDManager *manager)
     }
 
     printf("\n'%s' からデータを読み込んでいます...\n", filename);
-    
+
     if (load_from_csv(manager, filename))
     {
         printf("データの読み込みが完了しました！\n");

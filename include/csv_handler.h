@@ -13,6 +13,7 @@
 
 // CSV ファイルのデフォルトパス
 #define CSV_FILE_PATH "data/cd_data.csv"
+#define MAX_FILENAME_LENGTH 50
 #define MAX_LINE_LENGTH 1024
 #define MAX_CSV_FIELD_LENGTH 256
 
